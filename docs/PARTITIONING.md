@@ -8,6 +8,14 @@ The input uses the regular Forge workflow schema. The compiler joins all the pla
 
 Each primitive modifies one lane, so every declared conservation equality projects onto independent per-lane equalities. Each projected equality starts at its own initial total. The reachable global markings are the product of the lane markings, and the compiler constructs only the individual lane tables. Role-authorized mission paths are synthesized within a lane.
 
+## Why use lanes
+
+[QLF C35 (subsidiarity)](https://github.com/rhovision-org/quantum-logical-framework/blob/71d38a87a3ffa881eccc56f17c17d8d79d7f4c15/Principles.md) gives a formal analogy for keeping decisions within their resource scope. In the QLF model, every capable coalition contains an inclusion-minimal capable coalition (`minimal_capable_coalition`). There can be several such coalitions (`minimal_coalition_not_unique`). In Forge, a lane is the connected component of the declared resource dependencies. This is the scope within which Forge can synthesize and execute a mission.
+
+An obligation can require every participant, as parity does in `irreducible_obligation_needs_everyone`. The operational counterpart is a transaction or snapshot across already independent lane instances. It needs an explicit coordination protocol. A mission whose places are declared together at compile time already joins those places into a single lane. [C35 theorem source](https://github.com/rhovision-org/quantum-logical-framework/blob/71d38a87a3ffa881eccc56f17c17d8d79d7f4c15/lean/QLF_SocialPrinciples.lean#L140-L161)
+
+[QLF P08 (conservation of the ledger)](https://github.com/rhovision-org/quantum-logical-framework/blob/71d38a87a3ffa881eccc56f17c17d8d79d7f4c15/Principles.md#p08--conservation-of-the-ledger) shows conservation for a local event and for finite sequences (`event_conserves_ledger`, `events_conserve_ledger`), with `imbalance_persists` recording a consequence of retaining a nonzero ledger. Forge's venue example has a corresponding per-lane invariant: free, held and issued seats sum to the starting total across reserve and issue operations. The QLF results concern their own ledger model. Forge checks its declared invariants in the [compiler and native runtime tests](#evidence-and-bounds). [P08 theorem source](https://github.com/rhovision-org/quantum-logical-framework/blob/71d38a87a3ffa881eccc56f17c17d8d79d7f4c15/lean/QLF_Morphogenesis.lean#L139-L210)
+
 ## Calling the generated factory
 
 Include `factory.rho` within `new factory in { ... }` and invoke `factory!("free_a", *ready)`. It creates one fresh instance of that lane. The reply carries the send-only view capability followed by the send-only operation capabilities in manifest role order. Unknown lane IDs return the string `"UNKNOWN_LANE"`.
