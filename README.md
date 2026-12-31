@@ -6,6 +6,8 @@ Forge starts with where resources are and who can move them. It generates Rholan
 
 Created by [AixAria](https://github.com/aixaria0).
 
+**[Explore the interactive venue ledger](https://rhovision-org.github.io/rho-forge/)** · [Quick start](#compile-the-four-offices) · [Compiler reference](docs/REFERENCE.md). The browser replays actual compiled reference tables; it does not connect to a live network.
+
 A Forge manifest gives Weave the rules for recovery. Foundry handles contracts built around arithmetic, and Observer gives an application evidence for external reads. [How they fit around an actor](#what-happens-after-a-call-is-interrupted)
 
 ![Offices A and B each move three seats from free to held and commit from revision zero. Two calls aimed at a single fresh lane instead return one OK and one STALE.](docs/motion/overview.gif)
@@ -43,6 +45,8 @@ The one-seat version of the four-office fixture has 81 combinations in a single 
 | Median compile time | 5.557 ms | 0.674 ms |
 
 The table is from 25 compiler samples per backend in one GitHub CI run. The native check used three seats per office and exercised simultaneous commits across lanes, a same-revision race within one lane, role denial and instance isolation. [Benchmark and native results](https://github.com/rhovision-org/rho-forge/actions/runs/45805239389) · [Repeat the native probe](docs/PARTITIONING.md#evidence-and-bounds)
+
+The historical native probe is independent of the browser replay. CI reconstructs the escrow evidence on a pinned Rholo artifact; the evidence checker rejects stale source or incorrect runtime identity even under Python optimization. Historical reports remain historical: their source digests are not updated to make them pass a fresh check.
 
 Use the flat compiler when you want one revision across all places. The escrow example walks through a buyer-authorized opening mission and a seller-authorized release of synthetic credits. Forge checks conservation for each primitive and finds shortest authorized paths to mission targets before it emits the actor. [Escrow walkthrough](docs/GUIDE.md) · [Input and actor reference](docs/REFERENCE.md)
 
